@@ -43,11 +43,20 @@ export default defineConfig(({ command, mode }) => {
         fileName: (format) => `${filenameBase}${format === 'es' ? '.m' : '.'}js`,
       },
       rollupOptions: {
-        external: ['react', 'react-dom'],
+        external: [
+          'react',
+          'react-dom',
+          'react/jsx-runtime',
+          'react/jsx-dev-runtime',
+          '@toast-ui/calendar',
+        ],
         output: {
           globals: {
             react: 'React',
             'react-dom': 'ReactDOM',
+            'react/jsx-runtime': 'ReactJSXRuntime',
+            'react/jsx-dev-runtime': 'ReactJSXDevRuntime',
+            '@toast-ui/calendar': 'tui.Calendar',
           },
         },
       },
