@@ -25,7 +25,9 @@ export default defineConfig(({ command, mode }) => {
 
   // for build config
   const shouldMinify = mode.includes('minify');
-  const isESM = mode.includes('esm');
+  // Use VITE_ESM=1 env var instead of --mode esm so that mode stays 'production'
+  // and @vitejs/plugin-react uses the production JSX transform (jsx, not jsxDEV).
+  const isESM = process.env.VITE_ESM === '1' || mode.includes('esm');
   const isIE11 = mode.includes('ie11');
 
   const filenameBase = `toastui-react-calendar${isIE11 ? '.ie11' : ''}${
